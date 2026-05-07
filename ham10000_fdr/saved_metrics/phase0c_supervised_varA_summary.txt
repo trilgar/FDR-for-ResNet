@@ -1,0 +1,25 @@
+=== HAM10000 v2 PHASE 0C: SUPERVISED-ONLY BASELINE (VARIANT A) ===
+Date: 2026-05-07 20:29
+Architecture: ResNet18 classifier ONLY (no decoder, no reconstruction).
+Training data: labeled subset only (~360 images), CE loss only.
+Variant: A
+Seeds: [10, 42, 123, 7, 2024]
+Config: NUM_EPOCHS=10, LR scheduler patience=2
+
+Results:
+| Seed | F2 (pos) | Macro F2 | Precision | Recall |
+|------|----------|----------|-----------|--------|
+| 7    | 0.435    | 0.654    | 0.303     | 0.489  |
+| 10   | 0.501    | 0.699    | 0.375     | 0.547  |
+| 42   | 0.549    | 0.703    | 0.333     | 0.655  |
+| 123  | 0.427    | 0.644    | 0.284     | 0.489  |
+| 2024 | 0.603    | 0.715    | 0.324     | 0.767  |
+
+Mean F2 (pos): 0.5030
+Std  F2 (pos): 0.0669
+Min / Max:     0.4271 / 0.6025
+
+Verdict: ACCEPTABLE (std <= 0.08)
+
+Purpose: Scientific control. Compare with Phase 0B (SSL-AE) to see if the
+reconstruction signal on unlabeled data actually helps classification.

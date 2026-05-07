@@ -1,0 +1,31 @@
+=== HAM10000 PHASE 0A: FD PREPROCESSING STATS ===
+Date: 2026-04-26 09:48
+
+Dataset:
+  Total images:        10015
+  Image size:          (512, 512)
+  Source:              HAM10000 (single-source ISIC archive)
+
+Class distribution:
+  positive (mel):      1113 (11.1%)
+  negative (rest):     8902 (88.9%)
+
+Global FD (raw):
+  Mean:                1.8047
+  Std:                 0.0628
+  Min/Max:             1.4995 / 1.9634
+
+Per-class FD (raw):
+  Positive (mel):      mean=1.8042, std=0.0576, n=1113
+  Negative (rest):     mean=1.8048, std=0.0634, n=8902
+  Cohen's d:           -0.0101
+  Interpretation:      negligible
+
+Domain shift check (random 80/20 split, random_state=62):
+  Train FD mean:       1.8040 (n=8012)
+  Test  FD mean:       1.8077 (n=2003)
+  Abs(diff mean):      0.0037
+  Verdict:             OK — single-source, no domain shift
+
+Output CSV: F:/datasets/SkinCancer\ham10000_with_fd.csv
+Columns: image_id, filename, dx, label_idx, fd_raw, fd_norm

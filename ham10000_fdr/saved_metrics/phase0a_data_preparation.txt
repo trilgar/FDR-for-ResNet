@@ -1,0 +1,82 @@
+=== HAM10000 v2 PHASE 0A: DATA PREPARATION & LEAKAGE ANALYSIS ===
+Date: 2026-05-05 22:58
+
+Source files:
+  FD CSV:       F:/datasets/SkinCancer\ham10000_with_fd.csv (10015 rows)
+  Metadata:     F:/datasets/SkinCancer\HAM10000_metadata.csv (10015 rows)
+  Merged out:   F:/datasets/SkinCancer\ham10000_with_fd_lesions.csv
+
+Lesion-level analysis:
+  Total images:                 10015
+  Unique lesion_ids:            7470
+  Lesions with multiple images: 1956 (26.2%)
+  Images in duplicate lesions:  4501 (44.9%)
+  Distribution images-per-lesion:
+    1 images: 5514 lesions
+    2 images: 1423 lesions
+    3 images: 490 lesions
+    4 images: 34 lesions
+    5 images: 5 lesions
+    6 images: 4 lesions
+
+Per-class duplicate breakdown:
+  Melanoma lesions with multiple images:    384 / 614 (62.5%)
+  Non-melanoma lesions with multiple images: 1572 / 6856 (22.9%)
+
+Class distribution (whole dataset):
+  Melanoma (positive): 1113 (11.1%)
+  Rest (negative):     8902 (88.9%)
+
+=== Variant A (standard stratified split, random_state=62) ===
+Sizes:
+  train_final: 7210
+  val:         802
+  test:        2003
+  labeled:     360 (5% of train_final)
+  unlabeled:   6850
+  Variant A:
+    labeled: pos=40, neg=320 (11.1% positive)
+    unlabeled: pos=761, neg=6089 (11.1% positive)
+    val: pos=89, neg=713 (11.1% positive)
+    test: pos=223, neg=1780 (11.1% positive)
+    labeled FD: mean=1.8063, std=0.0604, n=360
+    unlabeled FD: mean=1.8038, std=0.0629, n=6850
+    val FD: mean=1.8046, std=0.0629, n=802
+    test FD: mean=1.8077, std=0.0625, n=2003
+Lesion-id overlap:
+  train_val:  280 lesions
+  train_test: 663 lesions  <-- LEAKAGE
+  val_test:   91 lesions
+
+=== Variant B (GroupShuffleSplit by lesion_id, random_state=62) ===
+Sizes:
+  train_final: 7266 (5378 lesions)
+  val:         799 (598 lesions)
+  test:        1950 (1494 lesions)
+  labeled:     363 (5% of train_final)
+  unlabeled:   6903
+  Variant B:
+    labeled: pos=40, neg=323 (11.0% positive)
+    unlabeled: pos=768, neg=6135 (11.1% positive)
+    val: pos=95, neg=704 (11.9% positive)
+    test: pos=210, neg=1740 (10.8% positive)
+    labeled FD: mean=1.8079, std=0.0614, n=363
+    unlabeled FD: mean=1.8043, std=0.0624, n=6903
+    val FD: mean=1.8069, std=0.0615, n=799
+    test FD: mean=1.8049, std=0.0648, n=1950
+Lesion-id overlap:
+  train_val:  0 lesions
+  train_test: 0 lesions
+  val_test:   0 lesions
+  Verdict:    OK -- no lesion leakage
+
+Outputs:
+  Merged FD+lesion CSV:  F:/datasets/SkinCancer\ham10000_with_fd_lesions.csv
+  Variant A split CSV:   F:/datasets/SkinCancer\ham10000_split_varA.csv
+  Variant B split CSV:   F:/datasets/SkinCancer\ham10000_split_varB.csv
+  This report:           C:\Users\zarit\PycharmProjects\ResNet_FDR_AE\ham10000_fdr\saved_metrics\phase0a_data_preparation.txt
+
+Schema of split CSVs (for downstream scripts):
+  image_id, filename, dx, label_idx, fd_raw, fd_norm, lesion_id, split, role
+  - split:  one of {train, val, test}
+  - role:   one of {labeled, unlabeled, eval}

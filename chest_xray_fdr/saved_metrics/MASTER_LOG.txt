@@ -1,0 +1,8 @@
+[2026-04-14 00:03] Phase 0 (Baseline Verification): F2_pos=0.651, Macro_F2=0.785. Verdict: PASS
+[2026-04-14 19:26] Phase 1 (Lambda Warmup): Best F2=0.843, 0/5 beat baseline. Verdict: FAIL
+[2026-04-15 14:26] Phase 2 (Decoder FDR): Best F2=0.874, 2/5 beat baseline. Verdict: PARTIAL
+[2026-04-16 09:33] Phase 3 (Decoder + Warmup): Best F2=0.884, 1/5 beat baseline. Verdict: PARTIAL
+[2026-04-16 22:06] Phase 3B (GradNorm): F2=0.740, vs baseline -0.123. Final weights: w_CE=0.0593, w_REC=2.8711, w_FD=0.0696. Verdict: FAIL
+[2026-04-21 12:00] Phase 3C (PCGrad): Best F2=0.809, 0/5 beat baseline. Verdict: FAIL
+[2026-04-22 20:29] Phase 3D (Stop-Gradient): Best F2=0.845 (full_detach l=1.0), 0/8 beat baseline. Verdict: FAIL
+[2026-04-24 19:42] Phase 4 (Dense + Multi-Seed, STOPPED EARLY at 12/18): Best mean F2=0.778 (lambda=3.0), 0/4 completed lambdas beat baseline. Best single run=0.885 (lambda=3, seed=10). Verdict: FAIL. Phase 2 non-reproducibility confirmed (lambda=1 seed=10: Phase 2=0.873 vs Phase 4=0.739).

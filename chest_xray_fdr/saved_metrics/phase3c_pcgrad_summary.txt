@@ -1,0 +1,18 @@
+=== PHASE 3C: PCGRAD ===
+Date: 2026-04-21 12:00
+Architecture: ResNet18 AE, Decoder FDR (d2 128ch), PCGrad gradient projection
+
+Results:
+| Lambda | F2 (pos) | Macro F2 | Precision | Recall | Conflict% | vs Baseline |
+|--------|----------|----------|-----------|--------|-----------|-------------|
+| 1.0    | 0.772    | 0.860    | 1.000     | 0.730  | 45.8%      | -0.091       |
+| 5.0    | 0.647    | 0.786    | 1.000     | 0.595  | 44.3%      | -0.216       |
+| 10.0   | 0.802    | 0.877    | 0.994     | 0.765  | 43.3%      | -0.061       |
+| 20.0   | 0.809    | 0.877    | 0.981     | 0.775  | 43.3%      | -0.054       |
+| 40.0   | 0.805    | 0.874    | 0.981     | 0.770  | 43.3%      | -0.058       |
+
+Best lambda: 20.0 (F2 pos = 0.809)
+Lambdas beating baseline (0.863): 0 out of 5
+Verdict: FAIL
+
+Next step: Phase 3D (stop-gradient variants)

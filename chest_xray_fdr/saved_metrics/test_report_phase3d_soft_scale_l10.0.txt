@@ -1,0 +1,14 @@
+              precision    recall  f1-score   support
+
+    negative      0.755     1.000     0.860       200
+    positive      1.000     0.675     0.806       200
+
+    accuracy                          0.838       400
+   macro avg      0.877     0.838     0.833       400
+weighted avg      0.877     0.838     0.833       400
+
+--- Custom F2 Metrics ---
+Macro F2-score    : 0.830
+Positive Class F2 : 0.722
+Variant           : soft_scale
+Lambda            : 10.0

@@ -1,0 +1,26 @@
+=== PHASE 3D: STOP-GRADIENT VARIANTS ===
+Date: 2026-04-22 20:29
+Architecture: ResNet18 AE, Decoder FDR (d2 128ch), gradient routing per variant
+
+Variants:
+  full_detach   : d_features.detach() — FD updates only its head
+  soft_scale    : 0.1 * d + 0.9 * d.detach() — 10% FD gradient everywhere
+  encoder_block : second decoder pass with z.detach() — FD skips encoder
+
+Results:
+| Variant         | Lambda | F2 (pos) | Macro F2 | Precision | Recall | vs Baseline |
+|-----------------|--------|----------|----------|-----------|--------|-------------|
+| full_detach     | 1.0    | 0.845    | 0.903    | 0.994     | 0.815  | -0.018       |
+| full_detach     | 10.0   | 0.511    | 0.706    | 1.000     | 0.455  | -0.352       |
+| soft_scale      | 1.0    | 0.726    | 0.831    | 0.993     | 0.680  | -0.137       |
+| soft_scale      | 10.0   | 0.722    | 0.830    | 1.000     | 0.675  | -0.141       |
+| soft_scale      | 40.0   | 0.624    | 0.772    | 1.000     | 0.570  | -0.239       |
+| encoder_block   | 1.0    | 0.803    | 0.879    | 1.000     | 0.765  | -0.060       |
+| encoder_block   | 10.0   | 0.757    | 0.850    | 0.993     | 0.715  | -0.106       |
+| encoder_block   | 40.0   | 0.624    | 0.772    | 1.000     | 0.570  | -0.239       |
+
+Best: variant=full_detach, lambda=1.0, F2 pos = 0.845
+Lambdas beating baseline (0.863): 0 out of 8
+Verdict: FAIL
+
+Next step: Strategic rethinking required

@@ -1,0 +1,6 @@
+[2026-04-26 10:39] ISIC Phase 0B (Multi-Seed Baseline): mean F2=0.6488+-0.0706 (seeds=[10, 42, 123]). Verdict: ACCEPTABLE (std <= 0.08)
+[2026-04-26 10:41] ISIC Phase 0C (Supervised-only Baseline): mean F2=0.6426+-0.0512 (seeds=[10, 42, 123]). Verdict: ACCEPTABLE (std <= 0.08)
+[2026-04-26 14:07] ISIC Phase 1 (Shared Latent FDR): 2/5 lambdas beat baseline (0.6488). Verdict: PARTIAL (1-2 lambdas beat baseline) -> Phase 2
+[2026-04-26 17:54] ISIC Phase 2 (Latent Split FDR 448/64): 1/5 lambdas beat baseline (0.6488). Verdict: PARTIAL (1-2 lambdas beat baseline) -> Phase 3
+[2026-04-26 21:34] ISIC Phase 3 (Decoder-based FDR): 2/5 lambdas beat baseline (0.6488). Verdict: PARTIAL (1-2 lambdas beat baseline) -> consider Phase 3B-3D
+[2026-04-27 01:23] ISIC Phase 4 (Dense Decoder FDR Sweep): peak lambda=8.0 mean=0.7019+-0.0211 delta=+0.0531. 5/6 lambdas beat baseline (0.6488).

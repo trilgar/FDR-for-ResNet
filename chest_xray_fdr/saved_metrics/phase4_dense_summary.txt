@@ -1,0 +1,76 @@
+=== PHASE 4: DENSE LAMBDA SWEEP + MULTI-SEED (STOPPED EARLY) ===
+Date: 2026-04-24 (stopped by user decision)
+Status: INCOMPLETE — 12 of 18 planned runs executed
+Architecture: ResNet18 AE, Decoder FDR (d2 128ch)
+Lambda values planned: [0.5, 1.0, 2.0, 3.0, 5.0, 7.0]
+Lambda values completed: [0.5, 1.0, 2.0, 3.0]
+Lambda values NOT run: [5.0, 7.0]
+Seeds: [10, 42, 123]
+Runs executed: 12
+
+Per-seed results:
+| Lambda | seed 10 | seed 42 | seed 123 | Mean  | Std   | Beats baseline? |
+|--------|---------|---------|----------|-------|-------|-----------------|
+| 0.5    | 0.633   | 0.820   | 0.805    | 0.753 | 0.082 | No              |
+| 1.0    | 0.739   | 0.805   | 0.783    | 0.776 | 0.028 | No              |
+| 2.0    | 0.730   | 0.726   | 0.814    | 0.757 | 0.040 | No              |
+| 3.0    | 0.885 * | 0.683   | 0.766    | 0.778 | 0.083 | No              |
+
+(* = single run above baseline 0.863; no lambda has mean > baseline)
+
+Best single run: λ=3.0, seed=10, F2 pos = 0.885 (+0.022 vs baseline)
+Best mean: λ=3.0 at 0.778 (still -0.085 vs baseline)
+Lambdas with mean F2 > baseline (0.863): 0 out of 4 completed
+Verdict: FAIL (based on completed subset)
+
+=== CRITICAL FINDING: Phase 2 non-reproducibility ===
+
+Phase 2 (2026-04-15) reported:
+  λ=1.0, seed=10 → F2 pos = 0.873 (beats baseline)
+  λ=5.0, seed=10 → F2 pos = 0.874 (beats baseline)
+
+Phase 4 (2026-04-23) at λ=1.0, seed=10 → F2 pos = 0.739 (-0.134 vs Phase 2)
+
+Same script, same seed, same hardware, same data splits (random_state=62).
+Something not captured by seed_everything(10) is floating — likely cudnn
+benchmark heuristic, BN running stats, or persistent worker state.
+
+Implication: Phase 2's "wins" were partly artifacts of lucky runs. The
+multi-seed sweep reveals the true distribution: mean F2 in 0.75-0.78 band
+across all tested lambdas, with std 0.04-0.08 per lambda.
+
+=== WHY STOPPED ===
+
+User decision after 12/18 runs. Additional runs (λ=5.0 × 3, λ=7.0 × 3)
+would have cost ~23 more hours and were unlikely to change the conclusion:
+
+1. No completed lambda has a mean above baseline; even a lucky λ=5 would at
+   most give us PARTIAL (1/6 lambdas), not SUCCESS (≥3/6).
+2. Per-lambda std (0.04-0.08) is larger than the gap between lambdas'
+   means (< 0.03), so differences between lambdas are not statistically
+   meaningful at n=3 seeds.
+3. User has a new experimental direction to pursue.
+
+=== PUBLISHABLE FINDINGS FROM THIS DATA ===
+
+1. Multi-seed replication refutes the "narrow sweet spot" hypothesis.
+   The spread of F2 across seeds is larger than the spread across lambdas.
+   The "sweet spot" described in the AISE 2026 paper is within noise.
+
+2. Individual runs can exceed baseline (best = 0.885 at λ=3 seed=10), but
+   these are not reproducible — the same lambda at a different seed collapses
+   to 0.683.
+
+3. Hidden nondeterminism: identical seeds do not give identical F2 scores
+   across script versions. seed_everything(10) + deterministic=True + fixed
+   data splits is NOT sufficient for exact reproducibility here.
+
+=== NEXT STEP ===
+
+User has indicated a new idea for a different approach.
+Strategic rethink from Phase 3D stop-condition still stands:
+gradient-manipulation approaches (warmup, GradNorm, PCGrad, stop-gradient)
+and dense fixed-lambda sweeps have all failed to produce a robust FDR regime
+on pretrained ResNet18. Fundamentally different approach needed.
+
+Full per-run results: saved_metrics/phase4_dense_results.csv

@@ -1,0 +1,53 @@
+=== ISIC2024 PHASE 0A: FD DISTRIBUTION ANALYSIS ===
+Date: 2026-04-26 10:09
+
+Dataset:
+  Source CSV:          F:/datasets/ISIC2024\train-metadata-balanced_with_fd.csv
+  Image dir:           F:/datasets/ISIC2024\train-image\image
+  Total rows in CSV:   893
+  Images on disk:      893
+  Used for analysis:   893
+
+Target distribution:
+  benign  (target=0):  500 (56.0%)
+  malign. (target=1):  393 (44.0%)
+
+Global FD (raw):
+  Mean:                1.8540
+  Std:                 0.0505
+  Min/Max:             1.5645 / 1.9360
+  NaN count:           0
+  Inf count:           0
+
+Per-class FD (raw):
+  benign:              mean=1.8604, std=0.0436, median=1.8687, n=500
+  malignant:           mean=1.8459, std=0.0569, median=1.8601, n=393
+  Pooled std:          0.0499
+  Cohen's d:           -0.2899 (small)
+  KS statistic:        0.1699
+  KS p-value:          0.000005
+  Histogram overlap:   0.7858 (1.0 = identical, 0.0 = disjoint)
+
+Per-class FD (normalized):
+  benign:              mean=0.1262, std=0.8650
+  malignant:           mean=-0.1605, std=1.1278
+
+Train/test split sanity (random_state=62, 80/20 stratified):
+  Train n:             714
+  Test  n:             179
+  Train FD mean:       1.8542 (std=0.0482)
+  Test  FD mean:       1.8531 (std=0.0588)
+  Abs diff (mean):     0.0011
+  Train pos mean:      1.8450  (test pos mean: 1.8496)
+  Train neg mean:      1.8615  (test neg mean: 1.8558)
+
+Decision rule:
+  Cohen's |d| < 0.2:   FD does NOT meaningfully separate classes -> note and proceed
+  Cohen's |d| > 0.5:   good separation -> promising for FDR
+  Otherwise:           moderate separation
+
+Verdict: |d|=0.290 (small). Marginal -- FDR may still help as structural regularizer.
+
+Outputs:
+  Histogram plot:      C:\Users\zarit\PycharmProjects\ResNet_FDR_AE\isic2024_fdr\plots\phase0a_fd_histogram.png
+  This report:         C:\Users\zarit\PycharmProjects\ResNet_FDR_AE\isic2024_fdr\saved_metrics\phase0a_fd_analysis.txt

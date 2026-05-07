@@ -1,0 +1,22 @@
+=== ISIC2024 PHASE 0C: SUPERVISED-ONLY BASELINE ===
+Date: 2026-04-26 10:41
+Architecture: ResNet18 classifier ONLY (no decoder, no reconstruction).
+Training data: labeled subset only (~128 images), CE loss only.
+Seeds: [10, 42, 123]
+Config: NUM_EPOCHS=15, LABELED_FRACTION=0.2, LR scheduler patience=3
+
+Results:
+| Seed | F2 (pos) | Macro F2 | Precision | Recall |
+|------|----------|----------|-----------|--------|
+| 10   | 0.584    | 0.724    | 0.827     | 0.544  |
+| 42   | 0.709    | 0.739    | 0.709     | 0.709  |
+| 123  | 0.635    | 0.705    | 0.700     | 0.620  |
+
+Mean F2 (pos): 0.6426
+Std  F2 (pos): 0.0512
+Min / Max:     0.5842 / 0.7089
+
+Verdict: ACCEPTABLE (std <= 0.08)
+
+Purpose: Scientific control. Compare with Phase 0B (SSL-AE) to see if the
+reconstruction signal on unlabeled data actually helps classification.

@@ -1,0 +1,21 @@
+=== HAM10000 v2 PHASE 0B: SSL-AE BASELINE (VARIANT B) ===
+Date: 2026-05-06 09:26
+Architecture: ResNet18 AE, classifier on full 512-ch latent. NO FD head.
+Variant: B (leak-free GroupShuffleSplit by lesion_id)
+Seeds: [10, 42, 123, 7, 2024]
+Config: NUM_EPOCHS=10, LABELED_FRACTION=0.05, LR scheduler patience=2
+
+Results:
+| Seed | F2 (pos) | Macro F2 | Precision | Recall |
+|------|----------|----------|-----------|--------|
+| 7    | 0.317    | 0.633    | 0.449     | 0.295  |
+| 10   | 0.284    | 0.620    | 0.482     | 0.257  |
+| 42   | 0.315    | 0.634    | 0.480     | 0.290  |
+| 123  | 0.376    | 0.662    | 0.478     | 0.357  |
+| 2024 | 0.358    | 0.655    | 0.507     | 0.333  |
+
+Mean F2 (pos): 0.3300
+Std  F2 (pos): 0.0330
+Min / Max:     0.2836 / 0.3761
+
+Verdict: STABLE (std <= 0.05)

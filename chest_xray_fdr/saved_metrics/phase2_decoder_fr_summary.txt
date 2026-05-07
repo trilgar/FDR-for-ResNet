@@ -1,0 +1,18 @@
+=== PHASE 2: DECODER-BASED FDR ===
+Date: 2026-04-15 14:26
+Architecture: ResNet18 AE, Full 512-ch latent for cls, FD from decoder d2 (128ch)
+
+Results:
+| Lambda | F2 (pos) | Macro F2 | Precision | Recall | vs Baseline |
+|--------|----------|----------|-----------|--------|-------------|
+| 1.0    | 0.873    | 0.914    | 0.977     | 0.850  | +0.010 *       |
+| 5.0    | 0.874    | 0.916    | 0.983     | 0.850  | +0.011 *       |
+| 10.0   | 0.632    | 0.776    | 0.991     | 0.580  | -0.231       |
+| 20.0   | 0.829    | 0.895    | 1.000     | 0.795  | -0.034       |
+| 40.0   | 0.836    | 0.895    | 0.988     | 0.805  | -0.027       |
+
+Best lambda: 5.0 (F2 pos = 0.874)
+Lambdas beating baseline (0.863): 2 out of 5
+Verdict: PARTIAL
+
+Next step: Phase 3 (decoder + warmup combined)

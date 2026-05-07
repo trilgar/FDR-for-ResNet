@@ -1,0 +1,19 @@
+=== PHASE 3: DECODER FDR + LAMBDA WARMUP ===
+Date: 2026-04-16 09:33
+Architecture: ResNet18 AE, Full 512-ch latent for cls, FD from decoder d2 (128ch)
+Warmup: Linear ramp over 3 epochs (out of 10)
+
+Results:
+| Lambda | F2 (pos) | Macro F2 | Precision | Recall | vs Baseline |
+|--------|----------|----------|-----------|--------|-------------|
+| 5.0    | 0.863    | 0.913    | 0.994     | 0.835  | -0.000       |
+| 10.0   | 0.829    | 0.895    | 1.000     | 0.795  | -0.034       |
+| 20.0   | 0.560    | 0.735    | 1.000     | 0.505  | -0.303       |
+| 40.0   | 0.884    | 0.919    | 0.972     | 0.865  | +0.021 *       |
+| 60.0   | 0.697    | 0.810    | 0.977     | 0.650  | -0.166       |
+
+Best lambda: 40.0 (F2 pos = 0.884)
+Lambdas beating baseline (0.863): 1 out of 5
+Verdict: PARTIAL
+
+Next step: Phase 3B (GradNorm)

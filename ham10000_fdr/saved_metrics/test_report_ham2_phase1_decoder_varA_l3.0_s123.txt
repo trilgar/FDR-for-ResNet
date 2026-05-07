@@ -1,0 +1,15 @@
+              precision    recall  f1-score   support
+
+        rest      0.930     0.920     0.925      1780
+    melanoma      0.411     0.444     0.427       223
+
+    accuracy                          0.867      2003
+   macro avg      0.670     0.682     0.676      2003
+weighted avg      0.872     0.867     0.869      2003
+
+--- Custom F2 Metrics ---
+Variant           : A
+Lambda            : 3.0
+Macro F2-score    : 0.679
+Positive Class F2 : 0.437
+Seed              : 123

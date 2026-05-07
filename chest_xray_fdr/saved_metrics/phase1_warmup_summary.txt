@@ -1,0 +1,19 @@
+=== PHASE 1: LAMBDA WARMUP ===
+Date: 2026-04-14 19:26
+Architecture: ResNet18 AE, Latent Split 448/64, FD from encoder z
+Warmup: Linear ramp over 3 epochs (out of 10)
+
+Results:
+| Lambda | F2 (pos) | Macro F2 | Precision | Recall | vs Baseline |
+|--------|----------|----------|-----------|--------|-------------|
+| 0.3    | 0.762    | 0.853    | 0.993     | 0.720  | -0.101       |
+| 0.5    | 0.824    | 0.890    | 0.994     | 0.790  | -0.039       |
+| 1.0    | 0.797    | 0.874    | 0.993     | 0.760  | -0.066       |
+| 2.0    | 0.780    | 0.863    | 0.993     | 0.740  | -0.083       |
+| 5.0    | 0.843    | 0.896    | 0.976     | 0.815  | -0.020       |
+
+Best lambda: 5.0 (F2 pos = 0.843)
+Lambdas beating baseline (0.863): 0 out of 5
+Verdict: FAIL
+
+Next step: Phase 2 (decoder-based FDR)

@@ -1,0 +1,14 @@
+              precision    recall  f1-score   support
+
+      benign      0.721     0.800     0.758       100
+   malignant      0.706     0.608     0.653        79
+
+    accuracy                          0.715       179
+   macro avg      0.713     0.704     0.706       179
+weighted avg      0.714     0.715     0.712       179
+
+--- Custom F2 Metrics ---
+Lambda            : 1.0
+Macro F2-score    : 0.704
+Positive Class F2 : 0.625
+Seed              : 7

@@ -1,0 +1,16 @@
+=== PHASE 3B: GRADNORM ===
+Date: 2026-04-16 22:06
+Architecture: ResNet18 AE, Latent Split 448/64, GradNorm adaptive weighting
+GradNorm alpha: 1.5, weight LR: 0.025
+
+Test Results:
+  F2 (positive): 0.740
+  Macro F2:      0.841
+  vs Baseline:   -0.123
+
+Final weights: w_CE=0.0593, w_REC=2.8711, w_FD=0.0696
+
+Weight evolution saved to: plots/phase3b_gradnorm_weight_evolution.png
+
+Verdict: FAIL
+Next step: Phase 3C (PCGrad)

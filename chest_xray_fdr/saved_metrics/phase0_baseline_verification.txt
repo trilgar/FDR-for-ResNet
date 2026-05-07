@@ -1,0 +1,33 @@
+=== PHASE 0: BASELINE VERIFICATION ===
+Date: 2026-04-14 00:03
+Model: resnet18_aug_classifier_512_m005
+Architecture: ResNet18 supervised classifier (5% labeled, no AE)
+
+Environment:
+  GPU: NVIDIA GeForce RTX 5070 Ti
+  CUDA: 12.8
+  PyTorch: 2.11.0+cu128
+  GPU Memory: 15.9 GB
+
+Test Results:
+              precision    recall  f1-score   support
+
+    negative      0.712     0.990     0.828       200
+    positive      0.984     0.600     0.745       200
+
+    accuracy                          0.795       400
+   macro avg      0.848     0.795     0.787       400
+weighted avg      0.848     0.795     0.787       400
+
+--- Custom F2 Metrics ---
+Macro F2-score    : 0.785
+Positive Class F2 : 0.651
+
+
+Verification:
+  F2 (positive): 0.651 (expected: 0.663, tolerance: ±0.03)
+  Macro F2:      0.785 (expected: 0.788, tolerance: ±0.03)
+  Delta F2 pos:  -0.012
+  Delta Macro:   -0.003
+
+Verdict: PASS

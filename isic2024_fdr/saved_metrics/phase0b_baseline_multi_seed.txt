@@ -1,0 +1,23 @@
+=== ISIC2024 PHASE 0B: MULTI-SEED SSL-AE BASELINE ===
+Date: 2026-04-26 10:39
+Architecture: ResNet18 AE, classifier on full 512-ch latent. NO FD head.
+Seeds: [10, 42, 123]
+Config: NUM_EPOCHS=15, LABELED_FRACTION=0.2, LR scheduler patience=3
+
+Results:
+| Seed | F2 (pos) | Macro F2 | Precision | Recall |
+|------|----------|----------|-----------|--------|
+| 10   | 0.743    | 0.738    | 0.682     | 0.759  |
+| 42   | 0.572    | 0.717    | 0.824     | 0.532  |
+| 123  | 0.632    | 0.724    | 0.750     | 0.608  |
+
+Mean F2 (pos): 0.6488
+Std  F2 (pos): 0.0706
+Min / Max:     0.5722 / 0.7426
+
+Verdict: ACCEPTABLE (std <= 0.08)
+
+Decision rule:
+- std <= 0.05: STABLE -> proceed to Phase 1
+- 0.05 < std <= 0.08: ACCEPTABLE -> proceed with caution
+- std > 0.08: UNSTABLE -> STOP and investigate (per spec section 9)
